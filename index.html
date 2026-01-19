@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>For Madam Ji</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+html,body{
+    margin:0;padding:0;height:100%;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+}
+body{background:#000}
+
+/* Pages */
+.page{
+    position:absolute;inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+    transition:opacity 1s;
+}
+.hidden{opacity:0;pointer-events:none}
+
+/* Backgrounds */
+.bg1{background:linear-gradient(135deg,#ff8fa3,#ffc2d1);}
+.bg2{background:linear-gradient(135deg,#ff6f91,#ffb3c6);}
+.bg3{background:linear-gradient(135deg,#200,#400);}
+.bg4{background:linear-gradient(135deg,#ff4d6d,#c9184a);}
+.bg5{background:linear-gradient(135deg,#3a0ca3,#7209b7);}
+.bg6{background:#000;}
+.bg7{background:linear-gradient(135deg,#ffd6e0,#fff1f5);}
+
+/* Buttons */
+button{
+    padding:12px 32px;
+    border:none;
+    border-radius:30px;
+    margin-top:18px;
+    font-size:1em;
+    cursor:pointer;
+}
+.yes{background:#ff4d6d;color:#fff}
+.no{background:#fff;color:#ff4d6d}
+
+/* Typing name */
+#typingName{
+    font-size:2.6em;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+/* Photo */
+.photoFrame{
+    width:220px;
+    height:300px;
+    border-radius:16px;
+    overflow:hidden;
+    animation:photoUp 1.4s ease forwards;
+}
+@keyframes photoUp{
+    from{clip-path:inset(100% 0 0 0)}
+    to{clip-path:inset(0)}
+}
+.photoFrame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.photoText{
+    margin-top:14px;
+    max-width:80%;
+    line-height:1.7;
+    font-size:0.95em;
+    opacity:0;
+    animation:fadeIn 2s ease forwards;
+    animation-delay:1.2s;
+}
+@keyframes fadeIn{
+    to{opacity:1}
+}
+
+/* Envelope */
+.envelope{
+    position:absolute;
+    bottom:-240px;
+    width:320px;
+    height:210px;
+    animation:riseUp 2s ease forwards;
+    cursor:pointer;
+}
+@keyframes riseUp{
+    to{bottom:18%}
+}
+
+.env-body{
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#ffe0ea,#ffb3c6);
+    border-radius:18px;
+    box-shadow:0 20px 45px rgba(255,100,130,.55);
+    position:relative;
+}
+
+.env-lid{
+    position:absolute;
+    top:0;left:0;
+    width:100%;
+    height:55%;
+    background:#ff8fa3;
+    border-radius:18px 18px 0 0;
+    transform-origin:top;
+    transition:transform 1.2s ease;
+}
+
+.envelope.open .env-lid{
+    transform:rotateX(-160deg);
+}
+
+/* Letter */
+#finalMessage{
+    position:absolute;
+    bottom:6%;
+    max-width:85%;
+    background:rgba(0,0,0,.65);
+    padding:22px;
+    border-radius:18px;
+    line-height:1.9;
+    opacity:0;
+}
+#finalMessage.show{
+    animation:fadeUp 2.5s forwards;
+}
+@keyframes fadeUp{
+    to{opacity:1;transform:translateY(-12px)}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="loveMusic" loop src="love.mp3"></audio>
+<audio id="sadMusic" loop src="sad.mp3"></audio>
+
+<!-- PAGE 1 -->
+<div class="page bg1" id="page1">
+    <div id="typingName"></div>
+    <p>
+        ১৪ই ফেব্রুয়ারি শুধু একটি তারিখ নয়<br>
+        এটি আমার হৃদয়ের নীরব স্বীকারোক্তি<br><br>
+        আপনি কি আমার অনুভূতিগুলো গ্রহণ করবেন?
+    </p>
+    <button class="yes" onclick="yesClick()">YES</button>
+    <button class="no" id="noBtn">NO</button>
+</div>
+
+<!-- NO PAGE -->
+<div class="page bg7 hidden" id="pageNo">
+    <p>
+        আপনি জানেন আমি আপনাকে কতটা ভালোবাসি<br><br>
+        আপনার অনুভূতি যাই হোক,<br>
+        আমার ভালোবাসা কখনো কমবে না
+    </p>
+    <button onclick="backToStart()">ফিরে যান</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page bg2 hidden" id="page2">
+    <p>
+        আপনার “YES” বলা মুহূর্তটি<br>
+        আমার জীবনের সবচেয়ে সুন্দর স্মৃতি
+    </p>
+    <button onclick="goPage(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page bg3 hidden" id="page3">
+    <div class="photoFrame">
+        <img src="madamji.jpg">
+    </div>
+    <div class="photoText">
+        এই ছবিটা আমার সবচেয়ে প্রিয়<br>
+        কারণ এখানে আপনাকে ঠিক যেমন দেখায়,<br>
+        তেমনটাই আপনি — শান্ত, সুন্দর আর অনন্য<br><br>
+        এই ছবিটা দেখলেই আমার মনে হয়<br>
+        সৌন্দর্যের সংজ্ঞা বুঝি এটাই
+    </div>
+    <button onclick="goPage(4)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page bg4 hidden" id="page4">
+    <h2>Valentine Countdown</h2>
+    <h1 id="countdown"></h1>
+    <button onclick="goPage(5)">Next</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page bg5 hidden" id="page5">
+    <p>
+        Madam Ji<br><br>
+        আমার ভালোবাসা শব্দে ধরা যায় না<br>
+        তবুও প্রতিটি শব্দে আপনি
+    </p>
+    <button onclick="goPage(6)">শেষ চিঠি</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page bg6 hidden" id="page6">
+    <div class="envelope" id="envelope">
+        <div class="env-body">
+            <div class="env-lid"></div>
+        </div>
+    </div>
+
+    <div id="finalMessage">
+        Madam Ji<br><br>
+        আমি আপনাকে শুধু ভালোবাসি না,<br>
+        আমি আপনাকে আমার আগামীর ঠিকানা ভাবি<br><br>
+        যদি কখনো নিঃশর্তভাবে কেউ<br>
+        আপনার পাশে থাকতে চায়,<br>
+        সে আমি<br><br>
+        — Swagat
+        <br><br>
+        <button onclick="restart()">সবকিছু আবার দেখুন</button>
+    </div>
+</div>
+
+<script>
+const loveMusic=document.getElementById("loveMusic");
+const sadMusic=document.getElementById("sadMusic");
+
+/* Typing */
+function startTyping(){
+ typingName.innerHTML="";
+ let i=0;
+ const name="Madam Ji";
+ const t=setInterval(()=>{
+  typingName.innerHTML+=name[i++];
+  if(i>=name.length) clearInterval(t);
+ },180);
+}
+startTyping();
+
+/* YES */
+function yesClick(){
+ sadMusic.pause(); sadMusic.currentTime=0;
+ loveMusic.play();
+ goPage(2);
+}
+
+/* NO logic */
+let noCount=0;
+const noBtn=document.getElementById("noBtn");
+noBtn.onclick=()=>{
+ noCount++;
+ if(noCount<6){
+  noBtn.style.position="absolute";
+  noBtn.style.left=Math.random()*70+"%";
+  noBtn.style.top=Math.random()*70+"%";
+ }else{
+  loveMusic.pause(); loveMusic.currentTime=0;
+  sadMusic.play();
+  goPage("No");
+ }
+};
+
+/* Pages */
+function goPage(n){
+ document.querySelectorAll(".page")
+  .forEach(p=>p.classList.add("hidden"));
+ document.getElementById("page"+n).classList.remove("hidden");
+ if(n==4) startCountdown();
+}
+
+/* Back */
+function backToStart(){
+ sadMusic.pause(); sadMusic.currentTime=0;
+ goPage(1);
+ startTyping();
+}
+
+/* Restart */
+function restart(){
+ loveMusic.pause(); sadMusic.pause();
+ loveMusic.currentTime=0; sadMusic.currentTime=0;
+ goPage(1);
+ startTyping();
+}
+
+/* Envelope open – FIXED */
+let opened=false;
+const envelope=document.getElementById("envelope");
+envelope.onclick=()=>{
+ if(opened) return;
+ opened=true;
+ envelope.classList.add("open");
+ setTimeout(()=>{
+  finalMessage.classList.add("show");
+ },900);
+};
+
+/* Countdown */
+function startCountdown(){
+ setInterval(()=>{
+  const d=new Date("Feb 14, 2026")-new Date();
+  countdown.innerHTML=
+   Math.floor(d/86400000)+"d "+
+   Math.floor(d/3600000)%24+"h "+
+   Math.floor(d/60000)%60+"m "+
+   Math.floor(d/1000)%60+"s";
+ },1000);
+}
+</script>
+
+</body>
+</html>
